@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { BarChart, Bar, XAxis, YAxis, Tooltip, Legend } from 'recharts'
 import './App.css'
 
 function getFirstDigit(num: number) {
@@ -56,6 +57,12 @@ function App() {
     return (counts[digit] / total) * 100
   }
 
+  const chartData = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => ({
+    digit: d,
+    actual: Number(actual(d).toFixed(1)),
+    benford: Number(benford(d).toFixed(1)),
+  }))
+
   return (
     <div>
       <h1>Benforduv zakon</h1>
@@ -81,6 +88,15 @@ function App() {
       </p>
 
       <p>Pocet cisel: {total}</p>
+
+      <BarChart width={700} height={350} data={chartData}>
+        <XAxis dataKey="digit" />
+        <YAxis unit=" %" />
+        <Tooltip />
+        <Legend />
+        <Bar dataKey="actual" name="Skutecnost" fill="steelblue" />
+        <Bar dataKey="benford" name="Benford" fill="orange" />
+      </BarChart>
 
       <table>
         <tbody>
