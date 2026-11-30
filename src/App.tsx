@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import './App.css'
 
 function getFirstDigit(num: number) {
@@ -16,10 +17,25 @@ function benford(digit: number) {
   return Math.log10(1 + 1 / digit) * 100
 }
 
-// zatim testovaci cisla
-const numbers = [123, 1890, 25, 0.034, 1450, 310, -78, 19, 1200, 56, 2.4, 990]
-
 function App() {
+  const [text, setText] = useState('')
+  const column = 3 // napevno sloupec obyvatel
+
+  const lines = text.split('\n')
+
+  let separator = ','
+  if (lines[0].includes(';')) {
+    separator = ';'
+  }
+
+  const numbers: number[] = []
+  for (let i = 1; i < lines.length; i++) {
+    const cells = lines[i].split(separator)
+    if (cells[column]) {
+      numbers.push(Number(cells[column].replace(',', '.')))
+    }
+  }
+
   const counts = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
   let total = 0
   for (const num of numbers) {
@@ -41,6 +57,20 @@ function App() {
   return (
     <div>
       <h1>Benforduv zakon</h1>
+
+      <input
+        type="file"
+        accept=".csv"
+        onChange={async (e) => {
+          const files = e.target.files
+          if (files && files.length > 0) {
+            setText(await files[0].text())
+          }
+        }}
+      />
+
+      <p>Pocet cisel: {total}</p>
+
       <table>
         <tbody>
         <tr>
