@@ -64,7 +64,7 @@ function App() {
   }))
 
   return (
-    <div>
+    <div className="app">
       <h1>Benforduv zakon</h1>
 
       <input
