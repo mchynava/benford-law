@@ -19,7 +19,7 @@ function benford(digit: number) {
 
 function App() {
   const [text, setText] = useState('')
-  const column = 3 // napevno sloupec obyvatel
+  const [column, setColumn] = useState(0)
 
   const lines = text.split('\n')
 
@@ -27,6 +27,8 @@ function App() {
   if (lines[0].includes(';')) {
     separator = ';'
   }
+
+  const headers = lines[0].split(separator)
 
   const numbers: number[] = []
   for (let i = 1; i < lines.length; i++) {
@@ -68,6 +70,15 @@ function App() {
           }
         }}
       />
+
+      <p>
+        Sloupec:
+        <select value={column} onChange={(e) => setColumn(Number(e.target.value))}>
+          {headers.map((name, i) => (
+            <option key={i} value={i}>{name}</option>
+          ))}
+        </select>
+      </p>
 
       <p>Pocet cisel: {total}</p>
 
